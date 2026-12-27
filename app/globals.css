@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   OUTSHIFT design system
+   Colour + type tokens live here; JS consumers use lib/brand/tokens.ts.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-cobalt: #2447ff;
+  --color-cobalt-deep: #1a36d6;
+  --color-ivory: #f1f0eb;
+  --color-ivory-deep: #e6e4dc;
+  --color-carbon: #141414;
+  --color-graphite: #4a4a46;
+  --color-white: #ffffff;
+  --color-ice: #dce3ff;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid editorial scale */
+  --text-mega: clamp(2.5rem, 0.9rem + 6.4vw, 8rem);
+  --text-mega--line-height: 0.88;
+  --text-mega--letter-spacing: -0.045em;
+  --text-display: clamp(2.6rem, 0.8rem + 7vw, 9.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.05em;
+  --text-h2: clamp(2.25rem, 1.2rem + 3.9vw, 5.5rem);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h3: clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.03em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-packet: packet 2.4s var(--ease-in-out-quart) infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes packet {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --header-h: 4.5rem;
+    --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-h);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-ivory font-sans text-carbon antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  [data-theme="cobalt"] :focus-visible,
+  [data-theme="carbon"] :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-h);
+  }
+
+  dialog::backdrop {
+    background: rgb(20 20 20 / 0.6);
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .section-y {
+    padding-block: clamp(5rem, 3rem + 8vw, 11rem);
+  }
+
+  /* Technical grid used behind editorial compositions */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgb(20 20 20 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(20 20 20 / 0.07) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+  }
+
+  .tech-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.12) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+  }
+
+  /* Subtle film grain */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hero entrance: CSS-only masked line reveal (no JS needed for LCP). */
+  .reveal-line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .reveal-line > span {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-line > span {
+      animation: line-up 1.1s var(--ease-out-expo) both;
+      animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+    }
+    .fade-up {
+      animation: fade-up 1s var(--ease-out-expo) both;
+      animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+    }
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
