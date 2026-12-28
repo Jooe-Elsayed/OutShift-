@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import { faqs } from "@/config/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { easeOutExpo } from "@/lib/motion";
 
 export function FaqSection() {
@@ -13,12 +13,10 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="border-b border-carbon/12 bg-white section-y">
-      <div className="container-x grid gap-12 lg:grid-cols-12">
+      <div className="container-x grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-4">
           <SectionLabel number="06">Questions</SectionLabel>
-          <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-tight text-carbon">
-            <RevealLines lines={["Clear answers."]} trigger="scroll" />
-          </h2>
+          <SectionHeading lead="Clear" accent="answers." />
           <p className="text-base leading-relaxed text-graphite">
             Straightforward details on how we work, what we build, and how engagements begin.
           </p>
@@ -39,7 +37,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-cobalt"
+                    className="flex w-full items-center justify-between gap-3 py-4 text-left sm:gap-6 sm:py-6 transition-colors hover:text-cobalt"
                   >
                     <span className="font-display text-lg font-medium tracking-tight text-carbon sm:text-xl">
                       {faq.question}
@@ -65,7 +63,7 @@ export function FaqSection() {
                       transition={{ duration: 0.3, ease: easeOutExpo }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-6 pr-12 text-base leading-relaxed text-graphite">{faq.answer}</p>
+                      <p className="max-w-2xl pb-6 sm:pr-12 text-base leading-relaxed text-graphite">{faq.answer}</p>
                     </motion.div>
                   ) : null}
                 </AnimatePresence>

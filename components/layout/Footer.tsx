@@ -12,10 +12,10 @@ export function Footer() {
 
   return (
     <footer data-theme="carbon" className="border-t border-carbon bg-carbon text-ivory">
-      <div className="container-x py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <div className="container-x py-12 sm:py-20">
+        <div className="grid grid-cols-[2fr_3fr] gap-x-4 gap-y-8 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12">
           {/* Brand column */}
-          <div className="space-y-5 lg:col-span-4">
+          <div className="col-span-2 space-y-5 lg:col-span-4">
             <Link href="/#top" aria-label="OUTSHIFT — Back to top" className="group inline-flex text-white">
               <Logo className="h-7 w-auto" symbolClassName="text-cobalt" />
             </Link>
@@ -26,16 +26,16 @@ export function Footer() {
           {/* Navigation */}
           <div className="lg:col-span-2">
             <p className="label-mono mb-4 text-ivory/50">Navigation</p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="text-sm lg:space-y-2.5">
               {navigation.map((item) => (
                 <li key={item.id}>
-                  <Link href={item.href} className="text-ivory/80 transition-colors hover:text-white">
+                  <Link href={item.href} className="inline-flex min-h-10 items-center text-ivory/80 transition-colors lg:min-h-0 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={contactHref} className="text-ivory/80 transition-colors hover:text-white">
+                <Link href={contactHref} className="inline-flex min-h-10 items-center text-ivory/80 transition-colors lg:min-h-0 hover:text-white">
                   Contact
                 </Link>
               </li>
@@ -45,10 +45,10 @@ export function Footer() {
           {/* Services */}
           <div className="lg:col-span-3">
             <p className="label-mono mb-4 text-ivory/50">Services</p>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="text-sm lg:space-y-2.5">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link href="/#services" className="text-ivory/80 transition-colors hover:text-white">
+                  <Link href="/#services" className="inline-flex min-h-10 items-center text-ivory/80 transition-colors lg:min-h-0 hover:text-white">
                     {service.title}
                   </Link>
                 </li>
@@ -57,7 +57,7 @@ export function Footer() {
           </div>
 
           {/* Contact & Socials */}
-          <div className="space-y-6 lg:col-span-3">
+          <div className="col-span-2 space-y-6 lg:col-span-3">
             <div>
               <p className="label-mono mb-4 text-ivory/50">Contact</p>
               {hasContactDetails ? (
@@ -99,7 +99,7 @@ export function Footer() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-ivory/80 transition-colors hover:text-white"
+                        className="inline-flex min-h-10 items-center text-ivory/80 transition-colors lg:min-h-0 hover:text-white"
                       >
                         {social.label}
                       </a>
@@ -112,7 +112,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 sm:mt-16 flex flex-col gap-4 border-t border-white/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ivory/60">
             <span>© {year} {siteConfig.name}. All rights reserved.</span>
             <Link href="/privacy" className="transition-colors hover:text-white">

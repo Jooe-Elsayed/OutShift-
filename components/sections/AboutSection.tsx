@@ -1,18 +1,16 @@
 import { about } from "@/config/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SHIFT_MARK } from "@/lib/brand/marks";
 
 export function AboutSection() {
   return (
     <section id="about" className="border-b border-carbon/12 bg-ivory section-y">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-12">
+      <div className="container-x grid items-center grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
         {/* Left: Editorial Copy */}
-        <div className="space-y-8 lg:col-span-7">
+        <div className="space-y-5 sm:space-y-8 lg:col-span-7">
           <SectionLabel number="05">Who We Are</SectionLabel>
-          <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-tight text-carbon">
-            <RevealLines lines={about.headline} trigger="scroll" />
-          </h2>
+          <SectionHeading {...about.headline} />
 
           <div className="max-w-xl space-y-5 text-base leading-relaxed text-graphite sm:text-lg" data-reveal>
             {about.paragraphs.map((text) => (

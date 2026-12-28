@@ -20,7 +20,7 @@ export const hero = {
 };
 
 export const manifesto = {
-  headline: ["The old way", "is not the", "only way."],
+  headline: { lead: "The old way is not the", accent: "only way." },
   paragraphs: [
     "Businesses don't need more complexity. They need smarter systems, better decisions, and technology that works for them.",
     "At OUTSHIFT, we connect creativity with intelligence to transform how businesses operate, market, and grow.",
@@ -119,7 +119,7 @@ export const process: ProcessStep[] = [
 ];
 
 export const impact = {
-  headline: ["Less manual.", "More impact."],
+  headline: { lead: "Less manual.", accent: "More impact." },
   outcomes: [
     { title: "Reduce repetitive work.", detail: "Hand routine tasks to systems that run reliably in the background." },
     { title: "Improve operational efficiency.", detail: "Connect tools and data so work moves without manual hand-offs." },
@@ -192,7 +192,7 @@ export const projects: Project[] = [
 ];
 
 export const about = {
-  headline: ["Not just another", "agency."],
+  headline: { lead: "Not just another", accent: "agency." },
   paragraphs: [
     "OUTSHIFT is a creative technology agency built for businesses ready to move beyond traditional ways of working.",
     "We bring together marketing, artificial intelligence, automation, and digital experiences to create solutions that are not only creative but genuinely useful.",
@@ -240,6 +240,6 @@ export const faqs: Faq[] = [
 ];
 
 export const contact = {
-  headline: ["Ready to", "make the shift?"],
+  headline: { lead: "Ready to", accent: "make the shift?" },
   body: "Tell us where you want to go. We'll help you build a smarter way to get there.",
 };

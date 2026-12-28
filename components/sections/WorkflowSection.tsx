@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { integrationLegend, workflowNodes } from "@/config/workflow";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { easeOutExpo } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -20,9 +20,7 @@ export function WorkflowSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl space-y-5">
             <SectionLabel number="02">Smarter Systems</SectionLabel>
-            <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-tight text-carbon">
-              <RevealLines lines={["Everything works better", "when it works together."]} trigger="scroll" />
-            </h2>
+            <SectionHeading lead="Everything works better when it works" accent="together." />
           </div>
           <p className="label-mono max-w-xs text-graphite">
             CONCEPTUAL ARCHITECTURE — SELECT ANY NODE TO INSPECT ITS ROLE
@@ -30,19 +28,19 @@ export function WorkflowSection() {
         </div>
 
         {/* Interactive workflow diagram */}
-        <div className="mt-14 border border-carbon/15 bg-ivory p-5 tech-grid sm:p-8 lg:p-10" data-reveal>
+        <div className="mt-8 sm:mt-14 border border-carbon/15 bg-ivory p-3 tech-grid sm:p-8 lg:p-10" data-reveal>
           {/* Connected node strip */}
           <div
             role="tablist"
             aria-label="Connected automation workflow stages"
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6"
+            className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6"
           >
             {workflowNodes.map((node, index) => {
               const Icon = node.icon;
               const isSelected = node.id === activeNode.id;
 
               return (
-                <div key={node.id} className="relative flex items-stretch">
+                <div key={node.id} className="relative flex min-w-0 items-stretch">
                   <button
                     type="button"
                     role="tab"
@@ -51,7 +49,7 @@ export function WorkflowSection() {
                     aria-controls="workflow-detail-panel"
                     onClick={() => setActiveId(node.id)}
                     className={cn(
-                      "group relative flex w-full flex-col justify-between border p-4 text-left transition-all duration-300",
+                      "group relative flex w-full flex-col justify-between border p-2.5 text-left sm:p-4 transition-all duration-300",
                       isSelected
                         ? "border-cobalt bg-cobalt text-white shadow-[0_12px_30px_rgba(36,71,255,0.22)]"
                         : "border-carbon/15 bg-white text-carbon hover:border-cobalt",
@@ -66,8 +64,8 @@ export function WorkflowSection() {
                         aria-hidden
                       />
                     </div>
-                    <div className="mt-6">
-                      <p className="font-display text-base font-semibold leading-snug">{node.title}</p>
+                    <div className="mt-2 sm:mt-6">
+                      <p className="font-display text-sm font-semibold leading-snug sm:text-base">{node.title}</p>
                     </div>
                   </button>
 
@@ -75,7 +73,7 @@ export function WorkflowSection() {
                   {index < workflowNodes.length - 1 ? (
                     <div
                       aria-hidden
-                      className="pointer-events-none hidden w-3 shrink-0 items-center justify-center lg:flex"
+                      className="pointer-events-none hidden w-3 shrink-0 items-center justify-center xl:flex"
                     >
                       <div className="relative h-px w-full bg-carbon/25">
                         <span
@@ -95,7 +93,7 @@ export function WorkflowSection() {
             id="workflow-detail-panel"
             role="tabpanel"
             aria-labelledby={`workflow-tab-${activeNode.id}`}
-            className="mt-6 border border-carbon/15 bg-white p-6 sm:p-8"
+            className="mt-3 border border-carbon/15 bg-white p-4 sm:mt-6 sm:p-8"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -108,7 +106,7 @@ export function WorkflowSection() {
               >
                 <div className="space-y-3 lg:col-span-8">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex size-9 items-center justify-center bg-ice text-cobalt">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center bg-ice text-cobalt">
                       <ActiveIcon className="size-4" aria-hidden />
                     </span>
                     <span className="label-mono text-cobalt">
@@ -143,7 +141,7 @@ export function WorkflowSection() {
                         const next = workflowNodes[(idx + 1) % workflowNodes.length]!;
                         setActiveId(next.id);
                       }}
-                      className="label-mono inline-flex items-center gap-2 text-cobalt hover:text-carbon"
+                      className="label-mono inline-flex min-h-11 items-center gap-2 text-cobalt hover:text-carbon"
                     >
                       <span>Next stage</span>
                       <ArrowRight className="size-3.5" aria-hidden />

@@ -1,5 +1,5 @@
 import { impact } from "@/config/content";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ShiftMark } from "@/components/ui/Logo";
 
 export function ImpactSection() {
@@ -19,16 +19,14 @@ export function ImpactSection() {
           <p className="label-mono mb-6 text-white/80" data-reveal>
             BUSINESS OUTCOMES
           </p>
-          <h2 className="font-display text-[length:var(--text-display)] font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white">
-            <RevealLines lines={impact.headline} trigger="scroll" />
-          </h2>
+          <SectionHeading {...impact.headline} featured inverse />
         </div>
 
-        <ul className="mt-16 grid gap-6 border-t border-white/25 pt-12 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+        <ul className="mt-8 grid gap-6 border-t border-white/25 pt-8 sm:mt-16 sm:pt-12 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
           {impact.outcomes.map((outcome, index) => (
-            <li key={outcome.title} data-reveal-item className="space-y-4 border-l border-white/25 pl-5">
+            <li key={outcome.title} data-reveal-item className="space-y-2 sm:space-y-4 border-l border-white/25 pl-5">
               <span className="label-mono block text-ice">0{index + 1}</span>
-              <h3 className="font-display text-2xl font-semibold leading-tight text-white">{outcome.title}</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold leading-tight text-white">{outcome.title}</h3>
               <p className="text-sm leading-relaxed text-white/80">{outcome.detail}</p>
             </li>
           ))}

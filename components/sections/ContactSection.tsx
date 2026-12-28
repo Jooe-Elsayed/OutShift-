@@ -8,7 +8,7 @@ import { CircleAlert, CircleCheck, Loader } from "lucide-react";
 import { budgetOptions, contact, serviceOptions } from "@/config/content";
 import { useConsultation } from "@/components/layout/ConsultationContext";
 import { ArrowGlyph, buttonClasses } from "@/components/ui/Button";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   contactDefaults,
   contactSchema,
@@ -25,7 +25,7 @@ type SubmitState =
   | { kind: "error"; message: string };
 
 const inputBase =
-  "w-full border border-carbon/20 bg-white px-4 py-3 text-sm text-carbon placeholder:text-graphite/60 transition-colors focus:border-cobalt focus:outline-none";
+  "w-full min-w-0 border border-carbon/20 bg-white px-3 py-3 text-base sm:px-4 lg:text-sm text-carbon placeholder:text-graphite/60 transition-colors focus:border-cobalt focus:outline-none";
 
 export function ContactSection() {
   const { selectedService } = useConsultation();
@@ -94,15 +94,13 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="bg-ivory section-y">
-      <div className="container-x grid gap-12 lg:grid-cols-12">
+      <div className="container-x grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
         {/* Left editorial column */}
         <div className="space-y-6 lg:col-span-5">
           <p className="label-mono text-cobalt" data-reveal>
             07 / START A CONVERSATION
           </p>
-          <h2 className="font-display text-[length:var(--text-h2)] font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-carbon">
-            <RevealLines lines={contact.headline} trigger="scroll" highlight={{ indexes: [1], className: "text-cobalt" }} />
-          </h2>
+          <SectionHeading {...contact.headline} />
           <p className="max-w-md text-base leading-relaxed text-graphite sm:text-lg" data-reveal>
             {contact.body}
           </p>
@@ -118,7 +116,7 @@ export function ContactSection() {
         </div>
 
         {/* Right consultation form */}
-        <div className="border border-carbon/15 bg-white p-6 sm:p-10 lg:col-span-7" data-reveal>
+        <div className="min-w-0 border border-carbon/15 bg-white p-4 sm:p-10 lg:col-span-7" data-reveal>
           {submitState.kind === "success" ? (
             <div role="status" aria-live="polite" className="space-y-5 py-8">
               <div className="inline-flex size-12 items-center justify-center bg-ice text-cobalt">
@@ -135,7 +133,7 @@ export function ContactSection() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5 sm:space-y-6">
               {/* Honeypot field — visually hidden, never filled by humans */}
               <div aria-hidden="true" className="sr-only">
                 <label htmlFor="contact-honeypot">Company Website</label>
@@ -150,7 +148,7 @@ export function ContactSection() {
                 />
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-fullName" className="label-mono mb-2 block text-carbon">
                     Full Name *
@@ -194,7 +192,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-email" className="label-mono mb-2 block text-carbon">
                     Email Address *
@@ -238,7 +236,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-service" className="label-mono mb-2 block text-carbon">
                     Service Interested In *
@@ -317,7 +315,7 @@ export function ContactSection() {
                     type="checkbox"
                     aria-invalid={Boolean(errors.consent)}
                     aria-describedby={errors.consent ? "err-consent" : undefined}
-                    className="mt-1 size-4 shrink-0 accent-cobalt"
+                    className="size-5 shrink-0 sm:mt-1 sm:size-4 accent-cobalt"
                     {...register("consent")}
                   />
                   <span>

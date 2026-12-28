@@ -27,7 +27,12 @@ export function Navbar() {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstLinkRef.current?.focus();
+    firstLinkRef.current?.focus({ preventScroll: true });
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -38,6 +43,7 @@ export function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -53,10 +59,11 @@ export function Navbar() {
         {/* Left: OUTSHIFT logo */}
         <Link
           href="/#top"
+          onClick={() => setOpen(false)}
           aria-label="OUTSHIFT — Home"
           className="group inline-flex min-h-11 items-center text-carbon"
         >
-          <Logo className="h-6 w-auto sm:h-7" />
+          <Logo className="h-5 w-auto sm:h-7" />
         </Link>
 
         {/* Center: Desktop navigation */}
@@ -74,7 +81,11 @@ export function Navbar() {
 
         {/* Right: CTA + Mobile toggle */}
         <div className="flex items-center gap-3">
-          <Link href={contactHref} className={cn(buttonClasses("primary"), "hidden min-h-10 px-5 py-2.5 text-sm sm:inline-flex")}>
+          <Link
+            href={contactHref}
+            onClick={() => setOpen(false)}
+            className={buttonClasses("primary", "max-sm:hidden sm:min-h-10 sm:px-5 sm:py-2.5 sm:text-sm")}
+          >
             <span>Let&apos;s Talk</span>
             <ArrowGlyph />
           </Link>
@@ -105,7 +116,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.32, ease: easeOutExpo }}
-            className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-50 flex flex-col justify-between border-t border-carbon/12 bg-ivory px-[var(--gutter)] py-10 lg:hidden"
+            className="absolute inset-x-0 top-[var(--header-h)] z-50 flex h-[calc(100dvh-var(--header-h))] flex-col justify-between overflow-y-auto overscroll-contain border-t border-carbon/12 bg-ivory px-[var(--gutter)] pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
           >
             <nav aria-label="Mobile primary" className="flex flex-col">
               {navigation.map((item, index) => (
@@ -114,10 +125,10 @@ export function Navbar() {
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between border-b border-carbon/12 py-5 font-display text-3xl font-semibold tracking-tight text-carbon transition-colors hover:text-cobalt"
+                  className="flex items-baseline justify-between border-b border-carbon/12 py-3.5 font-display text-2xl font-semibold tracking-tight text-carbon transition-colors hover:text-cobalt sm:py-5 sm:text-3xl"
                 >
                   <span>{item.label}</span>
-                  <span className="label-mono text-graphite">0{index + 1}</span>
+                  <span aria-hidden className="label-mono text-graphite">0{index + 1}</span>
                 </Link>
               ))}
             </nav>

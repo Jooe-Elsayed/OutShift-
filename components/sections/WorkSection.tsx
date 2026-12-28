@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { projects } from "@/config/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowGlyph, buttonClasses } from "@/components/ui/Button";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useConsultation } from "@/components/layout/ConsultationContext";
 import { easeOutExpo } from "@/lib/motion";
 import type { Project } from "@/types";
@@ -89,16 +89,14 @@ export function WorkSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl space-y-5">
             <SectionLabel number="04">Selected Work</SectionLabel>
-            <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-tight text-carbon">
-              <RevealLines lines={["Ideas into impact."]} trigger="scroll" />
-            </h2>
+            <SectionHeading lead="Ideas into" accent="impact." />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-graphite">
             Concept architectures and solution demonstrations illustrating how we design connected systems.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3" data-reveal-stagger>
+        <div className="mt-8 sm:mt-14 grid gap-6 lg:grid-cols-3" data-reveal-stagger>
           {projects.map((project) => (
             <article
               key={project.slug}
@@ -173,9 +171,9 @@ export function WorkSection() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.32, ease: easeOutExpo }}
-              className="max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-carbon/20 bg-ivory text-carbon shadow-2xl"
+              className="max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto overscroll-contain sm:max-h-[90dvh] border border-carbon/20 bg-ivory text-carbon shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-carbon/12 bg-ivory px-6 py-4 sm:px-8">
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-carbon/12 bg-ivory px-4 py-3 sm:px-8 sm:py-4">
                 <div className="flex items-center gap-3">
                   <span className="label-mono text-cobalt">{selected.index}</span>
                   <span className="label-mono border border-carbon/15 bg-white px-2.5 py-1 text-carbon">
@@ -187,7 +185,7 @@ export function WorkSection() {
                   type="button"
                   aria-label="Close project details"
                   onClick={() => setSelected(null)}
-                  className="inline-flex size-10 items-center justify-center border border-carbon/15 bg-white text-carbon transition-colors hover:border-cobalt hover:text-cobalt"
+                  className="inline-flex size-11 shrink-0 items-center justify-center border border-carbon/15 bg-white text-carbon transition-colors hover:border-cobalt hover:text-cobalt"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
@@ -197,9 +195,9 @@ export function WorkSection() {
                 <ProjectGraphic variant={selected.visual} />
               </div>
 
-              <div className="space-y-8 p-6 sm:p-8">
+              <div className="space-y-6 p-4 sm:space-y-8 sm:p-8">
                 <div>
-                  <h3 id="project-modal-title" className="font-display text-3xl font-semibold tracking-tight">
+                  <h3 id="project-modal-title" className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
                     {selected.title}
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-graphite">{selected.summary}</p>
@@ -254,7 +252,7 @@ export function WorkSection() {
                             : "ai-marketing";
                       selectService(mappedService);
                     }}
-                    className={buttonClasses("primary")}
+                    className={buttonClasses("primary", "max-sm:w-full max-sm:px-3 max-sm:text-sm")}
                   >
                     <span>Build Something Similar</span>
                     <ArrowGlyph />

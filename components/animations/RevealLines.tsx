@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 type RevealLinesProps = {
-  lines: string[];
+  lines: React.ReactNode[];
   className?: string;
   lineClassName?: string;
   /** Mark specific line indexes with a highlight class. */
@@ -26,7 +26,7 @@ export function RevealLines({
   return (
     <span className={cn("block", className)} data-reveal-lines={trigger === "scroll" ? "" : undefined}>
       {lines.map((line, i) => (
-        <span key={`${line}-${i}`} className="reveal-line">
+        <span key={i} className="reveal-line">
           <span
             data-line
             style={trigger === "load" ? ({ "--i": i + startIndex } as React.CSSProperties) : undefined}

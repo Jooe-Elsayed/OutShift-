@@ -1,27 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { buildJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+const roboto = localFont({
+  src: [
+    { path: "./fonts/roboto-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/roboto-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-roboto",
   display: "swap",
 });
 
@@ -62,10 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const structuredData = buildJsonLd();
 
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
-    >
+    <html lang="en" className={roboto.variable}>
       <body className="min-h-screen bg-ivory font-sans text-carbon antialiased">
         <a
           href="#main-content"

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const repoBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isGitHubPages ? "/OutShift-" : "");
+const repoBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isGitHubPages ? "/outShift-" : "");
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

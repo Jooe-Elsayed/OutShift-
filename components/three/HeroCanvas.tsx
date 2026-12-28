@@ -84,7 +84,7 @@ export function HeroVisual() {
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative aspect-square w-full max-w-[540px] border border-carbon/12 bg-ivory/80 tech-grid"
+      className="relative aspect-[5/4] w-full max-w-[540px] border border-carbon/12 bg-ivory/80 tech-grid sm:aspect-square"
     >
       {/* Subtle architectural frame markers */}
       <span aria-hidden className="label-mono absolute left-4 top-4 z-10 text-graphite">
@@ -96,7 +96,7 @@ export function HeroVisual() {
       <span aria-hidden className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-cobalt" />
       <span aria-hidden className="pointer-events-none absolute -right-px -top-px h-3 w-3 border-r-2 border-t-2 border-cobalt" />
 
-      <div className="h-full w-full">
+      <div className="absolute inset-x-0 inset-y-6 sm:inset-y-0">
         {canRender3D ? (
           <ShiftSculptureCanvas pointer={pointer} reducedMotion={reducedMotion} active={inView} />
         ) : (

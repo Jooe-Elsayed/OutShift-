@@ -1,17 +1,15 @@
 import { manifesto } from "@/config/content";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SHIFT_MARK } from "@/lib/brand/marks";
 
 export function ManifestoSection() {
   return (
     <section id="manifesto" className="relative overflow-hidden border-b border-carbon/12 bg-white section-y">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-8">
-          <h2 className="font-display text-[length:var(--text-display)] font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-carbon">
-            <RevealLines lines={manifesto.headline} trigger="scroll" highlight={{ indexes: [2], className: "text-cobalt" }} />
-          </h2>
+      <div className="container-x grid items-center grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
+        <div className="space-y-5 sm:space-y-8 lg:col-span-8">
+          <SectionHeading {...manifesto.headline} featured />
 
-          <div className="grid max-w-2xl gap-6 pt-4 sm:grid-cols-2" data-reveal>
+          <div className="grid max-w-2xl gap-4 sm:gap-6 sm:pt-4 sm:grid-cols-2" data-reveal>
             {manifesto.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-base leading-relaxed text-graphite sm:text-[1.0625rem]">
                 {paragraph}

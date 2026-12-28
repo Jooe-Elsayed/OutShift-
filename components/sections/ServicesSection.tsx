@@ -3,7 +3,7 @@
 import { services } from "@/config/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowGlyph } from "@/components/ui/Button";
-import { RevealLines } from "@/components/animations/RevealLines";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useConsultation } from "@/components/layout/ConsultationContext";
 import type { Service, ServiceVariant } from "@/types";
 import { cn } from "@/lib/utils";
@@ -67,7 +67,7 @@ function ServiceCard({ service, onSelect }: { service: Service; onSelect: (id: s
       data-reveal-item
       data-theme={service.variant === "cobalt" ? "cobalt" : service.variant === "carbon" ? "carbon" : undefined}
       className={cn(
-        "group relative flex flex-col justify-between border p-7 transition-colors duration-300 sm:p-9",
+        "@container group relative flex flex-col justify-between border p-5 transition-colors duration-300 sm:p-6 lg:p-9",
         style.wrapper,
         style.span,
       )}
@@ -78,12 +78,12 @@ function ServiceCard({ service, onSelect }: { service: Service; onSelect: (id: s
           <span aria-hidden className={cn("h-2 w-2", service.variant === "cobalt" ? "bg-white" : "bg-cobalt")} />
         </div>
 
-        <h3 className="mt-6 font-display text-[length:var(--text-h3)] font-semibold tracking-tight">
+        <h3 className="mt-4 sm:mt-6 font-display text-[length:var(--text-h3)] font-semibold tracking-tight">
           {service.title}
         </h3>
         <p className={cn("mt-3 max-w-md text-sm leading-relaxed sm:text-base", style.muted)}>{service.summary}</p>
 
-        <ul className={cn("mt-7 grid gap-2.5 border-t pt-6 text-sm sm:grid-cols-2", style.divider)}>
+        <ul className={cn("mt-5 grid gap-2 border-t pt-4 text-sm @xs:grid-cols-2 sm:mt-7 sm:gap-2.5 sm:pt-6", style.divider)}>
           {service.items.map((item) => (
             <li key={item} className="flex items-center gap-2.5">
               <span aria-hidden className={cn("h-px w-3 shrink-0", service.variant === "cobalt" ? "bg-white/70" : "bg-cobalt")} />
@@ -93,12 +93,12 @@ function ServiceCard({ service, onSelect }: { service: Service; onSelect: (id: s
         </ul>
       </div>
 
-      <div className={cn("mt-8 flex items-center justify-between border-t pt-5", style.divider)}>
+      <div className={cn("mt-5 flex items-center justify-between border-t pt-2 sm:mt-8 sm:pt-5", style.divider)}>
         <button
           type="button"
           onClick={() => onSelect(service.id)}
           className={cn(
-            "group/btn inline-flex min-h-11 items-center gap-2.5 font-display text-sm font-medium tracking-tight transition-colors",
+            "group/btn inline-flex min-h-11 items-center gap-2.5 text-left font-display text-sm font-medium tracking-tight transition-colors",
             style.cta,
           )}
         >
@@ -118,12 +118,10 @@ export function ServicesSection() {
       <div className="container-x">
         <div className="max-w-3xl space-y-5">
           <SectionLabel number="01">Our Expertise</SectionLabel>
-          <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-tight text-carbon">
-            <RevealLines lines={["Intelligence meets execution."]} trigger="scroll" />
-          </h2>
+          <SectionHeading lead="Intelligence meets" accent="execution." />
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-12" data-reveal-stagger>
+        <div className="mt-8 sm:mt-14 grid gap-5 md:grid-cols-12" data-reveal-stagger>
           {services.map((service) => (
             <ServiceCard key={service.id} service={service} onSelect={selectService} />
           ))}
